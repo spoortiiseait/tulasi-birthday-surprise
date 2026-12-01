@@ -1,0 +1,385 @@
+.cake-scene {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto 14px;
+  padding: 26px 8px 6px;
+}
+
+.cake-scene__aura {
+  position: absolute;
+  width: 78%;
+  aspect-ratio: 1;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.92);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(242, 221, 227, 0.35) 0%,
+    rgba(230, 239, 226, 0.2) 48%,
+    rgba(230, 239, 226, 0) 74%
+  );
+  filter: blur(18px);
+  opacity: 0.55;
+  pointer-events: none;
+  transition:
+    opacity 0.9s var(--ease-dreamy),
+    transform 0.9s var(--ease-dreamy),
+    background 0.9s var(--ease-dreamy);
+}
+
+/* Warm golden glow when the single candle lights up */
+.cake-scene--lit .cake-scene__aura {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.14);
+  background: radial-gradient(
+    circle,
+    rgba(255, 226, 138, 0.62) 0%,
+    rgba(248, 200, 214, 0.4) 48%,
+    rgba(230, 239, 226, 0) 74%
+  );
+}
+
+.cake-scene__decor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.cake-decor {
+  position: absolute;
+  opacity: 0.62;
+  animation: cakeDecorBob 4.4s ease-in-out infinite alternate;
+}
+
+.cake-decor--1 {
+  top: 14px;
+  left: 16px;
+  color: var(--gold-warm);
+  font-size: 1rem;
+}
+
+.cake-decor--2 {
+  top: 22px;
+  right: 16px;
+  font-size: 0.95rem;
+  animation-delay: 1s;
+}
+
+.cake-decor--3 {
+  bottom: 24px;
+  left: 12px;
+  color: var(--sage-garden);
+  font-size: 0.9rem;
+  animation-delay: 1.8s;
+}
+
+.cake-decor--4 {
+  bottom: 22px;
+  right: 14px;
+  font-size: 0.95rem;
+  animation-delay: 0.7s;
+}
+
+.cake-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ── Single Center Candle ── */
+.single-candle {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  margin-bottom: -18px;
+}
+
+.single-candle__top {
+  position: relative;
+  width: 54px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+}
+
+.single-candle__glow {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 224, 128, 0.85) 0%,
+    rgba(255, 198, 92, 0.32) 48%,
+    transparent 74%
+  );
+  opacity: 0;
+  transform: scale(0.3);
+  transition: opacity 0.65s var(--ease-dreamy), transform 0.65s var(--ease-dreamy);
+}
+
+.single-candle--lit .single-candle__glow {
+  opacity: 1;
+  transform: scale(1);
+  animation: candleGlowPulse 2.2s ease-in-out infinite alternate;
+}
+
+.single-candle__flame {
+  position: relative;
+  width: 14px;
+  height: 24px;
+  border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+  background: linear-gradient(180deg, #fffef5 0%, #ffe07d 48%, #f59e56 100%);
+  box-shadow:
+    0 0 14px rgba(255, 210, 102, 0.9),
+    0 0 28px rgba(255, 186, 82, 0.55);
+  transform-origin: bottom center;
+  opacity: 0;
+  transform: scale(0.15) translateY(8px);
+}
+
+.single-candle__flame::after {
+  content: '';
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fffdf9;
+  opacity: 0.95;
+}
+
+.single-candle--lit .single-candle__flame {
+  animation:
+    flameIgnite 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+    flameFlicker 1.35s ease-in-out 0.55s infinite alternate;
+}
+
+/* Tiny glowing particles / sparkles around the flame */
+.candle__sparkle {
+  position: absolute;
+  color: #ffd56b;
+  font-size: 0.72rem;
+  opacity: 0;
+  pointer-events: none;
+  text-shadow: 0 0 8px rgba(255, 214, 102, 0.9);
+}
+
+.candle__sparkle--1 {
+  top: 2px;
+  left: 4px;
+  animation: sparkleFloat 2.4s ease-in-out 0.1s infinite;
+}
+
+.candle__sparkle--2 {
+  top: 6px;
+  right: 4px;
+  font-size: 0.65rem;
+  animation: sparkleFloat 2.7s ease-in-out 0.45s infinite;
+}
+
+.candle__sparkle--3 {
+  top: -6px;
+  left: 18px;
+  font-size: 0.68rem;
+  animation: sparkleFloat 2.9s ease-in-out 0.8s infinite;
+}
+
+.candle__sparkle--4 {
+  bottom: 4px;
+  right: 8px;
+  font-size: 0.62rem;
+  animation: sparkleFloat 2.5s ease-in-out 1.15s infinite;
+}
+
+.single-candle__wick {
+  width: 2.5px;
+  height: 7px;
+  background: #4d3b38;
+  border-radius: 2px;
+}
+
+.single-candle__stick {
+  width: 15px;
+  height: 48px;
+  border-radius: 7px 7px 3px 3px;
+  border: 1px solid rgba(255, 253, 249, 0.92);
+  background: repeating-linear-gradient(
+    -35deg,
+    #f6b8cb,
+    #f6b8cb 5px,
+    #fffdf9 5px,
+    #fffdf9 10px
+  );
+  box-shadow: 0 3px 10px rgba(69, 99, 72, 0.14);
+}
+
+.cake-svg {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  overflow: visible;
+  transition: filter 0.85s var(--ease-dreamy);
+}
+
+.cake-scene--lit .cake-svg {
+  filter: drop-shadow(0 0 18px rgba(255, 218, 128, 0.34));
+}
+
+/* ── Light Candle CTA Button ── */
+.light-candle-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 18px;
+  padding: 15px 32px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, #c97d93 0%, #dca4b5 55%, #e6b8c7 100%);
+  color: #fffdf9;
+  font-size: clamp(0.95rem, 2.3vw, 1.06rem);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  overflow: hidden;
+  touch-action: manipulation;
+  box-shadow:
+    0 12px 28px rgba(201, 125, 147, 0.32),
+    0 0 24px rgba(245, 226, 174, 0.55),
+    inset 0 1px 1px rgba(255, 253, 249, 0.5);
+  transition: transform 0.3s var(--ease-dreamy), box-shadow 0.3s var(--ease-dreamy);
+}
+
+.light-candle-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow:
+    0 16px 34px rgba(201, 125, 147, 0.4),
+    0 0 32px rgba(255, 224, 130, 0.65);
+}
+
+.light-candle-btn:active {
+  transform: scale(0.97);
+}
+
+.light-candle-btn__shimmer {
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 80%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.34) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-18deg);
+  animation: lightBtnShimmer 3.8s ease-in-out infinite;
+}
+
+.light-candle-btn__label {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes flameIgnite {
+  0% {
+    opacity: 0;
+    transform: scale(0.15) translateY(8px);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.16) translateY(-1px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes flameFlicker {
+  0% {
+    transform: scale(1) rotate(-2deg);
+  }
+  50% {
+    transform: scale(1.06, 0.95) rotate(2deg);
+  }
+  100% {
+    transform: scale(0.96, 1.07) rotate(-1deg);
+  }
+}
+
+@keyframes candleGlowPulse {
+  from {
+    transform: scale(0.96);
+    opacity: 0.85;
+  }
+  to {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+}
+
+@keyframes sparkleFloat {
+  0% {
+    opacity: 0;
+    transform: translateY(4px) scale(0.6);
+  }
+  35% {
+    opacity: 0.95;
+    transform: translateY(-3px) scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.75);
+  }
+}
+
+@keyframes lightBtnShimmer {
+  0%,
+  55% {
+    left: -120%;
+  }
+  100% {
+    left: 160%;
+  }
+}
+
+@keyframes cakeDecorBob {
+  from {
+    transform: translateY(0) rotate(-4deg);
+  }
+  to {
+    transform: translateY(-7px) rotate(6deg);
+  }
+}
+
+@media (max-width: 480px) {
+  .single-candle {
+    margin-bottom: -15px;
+  }
+
+  .single-candle__stick {
+    width: 13px;
+    height: 42px;
+  }
+
+  .cake-svg {
+    max-width: 270px;
+  }
+
+  .light-candle-btn {
+    width: 100%;
+    max-width: 300px;
+    padding: 14px 20px;
+  }
+}

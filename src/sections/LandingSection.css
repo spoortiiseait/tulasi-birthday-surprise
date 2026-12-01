@@ -1,0 +1,267 @@
+.landing-card {
+  position: relative;
+  width: 100%;
+  padding: clamp(28px, 5vw, 48px) clamp(20px, 5vw, 48px);
+  border-radius: var(--radius-card);
+  background: var(--card-surface);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+  text-align: center;
+  overflow: hidden;
+}
+
+.landing-card::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 253, 249, 0.96) 0%,
+    rgba(168, 197, 160, 0.65) 48%,
+    rgba(242, 221, 227, 0.72) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.landing-card__inner-frame {
+  position: absolute;
+  inset: 14px;
+  border-radius: calc(var(--radius-card) - 10px);
+  border: 1px solid rgba(168, 197, 160, 0.45);
+  pointer-events: none;
+}
+
+.landing-card__inner-frame::before,
+.landing-card__inner-frame::after {
+  content: '';
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  background-repeat: no-repeat;
+  background-size: contain;
+  opacity: 0.62;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none'%3E%3Cpath d='M8 38C12 22 22 12 38 8' stroke='%23A8C5A0' stroke-width='1.8' stroke-linecap='round'/%3E%3Cpath d='M16 26C10 20 12 12 20 12C22 18 20 24 16 26Z' fill='%23A8C5A0' fill-opacity='0.48'/%3E%3Cpath d='M25 18C26 10 34 8 38 14C34 18 29 19 25 18Z' fill='%23F2DDE3'/%3E%3Ccircle cx='39' cy='8' r='2.5' fill='%23F2DDE3'/%3E%3C/svg%3E");
+}
+
+.landing-card__inner-frame::before {
+  top: 8px;
+  left: 8px;
+}
+
+.landing-card__inner-frame::after {
+  bottom: 8px;
+  right: 8px;
+  transform: rotate(180deg);
+}
+
+.landing-card__badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  margin-bottom: 16px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 253, 249, 0.96),
+    rgba(230, 239, 226, 0.9)
+  );
+  border: 1px solid rgba(168, 197, 160, 0.65);
+  box-shadow: 0 4px 16px rgba(69, 99, 72, 0.08);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--forest-deep);
+}
+
+.landing-card__badge-icon {
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.landing-card__eyebrow {
+  font-family: var(--font-script);
+  font-size: clamp(1.38rem, 3.2vw, 1.75rem);
+  font-weight: 600;
+  color: var(--forest-deep);
+  letter-spacing: 0.01em;
+  margin-bottom: 4px;
+  text-shadow: 0 2px 14px rgba(168, 197, 160, 0.35);
+}
+
+.landing-card__illustration {
+  margin: 2px auto 6px;
+}
+
+.landing-card__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 6.4vw, 3.45rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  color: var(--forest-deep);
+  margin-bottom: 12px;
+  text-shadow: 0 4px 24px rgba(168, 197, 160, 0.3);
+}
+
+.landing-card__emoji {
+  display: inline-block;
+  font-size: 0.86em;
+  vertical-align: middle;
+  filter: drop-shadow(0 4px 10px rgba(69, 99, 72, 0.2));
+  animation: emojiBob 3.4s ease-in-out infinite;
+}
+
+.landing-card__subtitle {
+  max-width: 440px;
+  margin: 0 auto 28px;
+  font-size: clamp(0.98rem, 2.3vw, 1.12rem);
+  line-height: 1.6;
+  font-weight: 400;
+  color: var(--ink-secondary);
+}
+
+.landing-card__actions {
+  display: flex;
+  justify-content: center;
+}
+
+.landing-card__cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 32px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, #456348 0%, #56795a 55%, #6b8e6e 100%);
+  color: #fffdf9;
+  font-size: clamp(0.95rem, 2.2vw, 1.04rem);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  box-shadow:
+    0 12px 28px rgba(69, 99, 72, 0.28),
+    0 4px 12px rgba(168, 197, 160, 0.32),
+    inset 0 1px 1px rgba(255, 253, 249, 0.4);
+  overflow: hidden;
+  transition:
+    transform 0.35s var(--ease-dreamy),
+    box-shadow 0.35s var(--ease-dreamy);
+}
+
+.landing-card__cta:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow:
+    0 18px 36px rgba(69, 99, 72, 0.34),
+    0 8px 18px rgba(168, 197, 160, 0.38),
+    inset 0 1px 1px rgba(255, 253, 249, 0.55);
+}
+
+.landing-card__cta:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.landing-card__cta-shimmer {
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 80%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.38) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-18deg);
+  animation: ctaShimmer 4.5s ease-in-out infinite;
+}
+
+.landing-card__cta-label {
+  position: relative;
+  z-index: 1;
+}
+
+/* Staggered entrance choreography */
+.landing-card__reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  animation: itemReveal 0.8s var(--ease-dreamy) forwards;
+}
+
+.landing-card__reveal--1 {
+  animation-delay: 0.08s;
+}
+.landing-card__reveal--2 {
+  animation-delay: 0.18s;
+}
+.landing-card__reveal--3 {
+  animation-delay: 0.28s;
+}
+.landing-card__reveal--4 {
+  animation-delay: 0.4s;
+}
+.landing-card__reveal--5 {
+  animation-delay: 0.5s;
+}
+.landing-card__reveal--6 {
+  animation-delay: 0.62s;
+}
+
+@keyframes itemReveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ctaShimmer {
+  0%,
+  55% {
+    left: -120%;
+  }
+  100% {
+    left: 160%;
+  }
+}
+
+@keyframes emojiBob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-3px) rotate(5deg);
+  }
+}
+
+@media (max-width: 480px) {
+  .landing-card {
+    padding: 24px 18px 30px;
+    border-radius: 26px;
+  }
+
+  .landing-card__inner-frame {
+    inset: 10px;
+    border-radius: 18px;
+  }
+
+  .landing-card__subtitle {
+    margin-bottom: 22px;
+  }
+
+  .landing-card__cta {
+    width: 100%;
+    max-width: 300px;
+    padding: 14px 22px;
+  }
+}

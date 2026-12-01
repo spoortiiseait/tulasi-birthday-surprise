@@ -1,0 +1,472 @@
+.chapter-six {
+  position: relative;
+  width: 100%;
+  padding: 10px 6px 14px;
+}
+
+.chapter-six__paper-layer {
+  position: absolute;
+  inset: 12px 10px;
+  border-radius: var(--radius-card);
+  border: 1px solid rgba(255, 253, 249, 0.8);
+  pointer-events: none;
+}
+
+.chapter-six__paper-layer--sage {
+  background: linear-gradient(145deg, rgba(168, 197, 160, 0.42), rgba(230, 239, 226, 0.78));
+  transform: rotate(-1.1deg) translate(-4px, 4px);
+  box-shadow: 0 18px 40px rgba(69, 99, 72, 0.1);
+}
+
+.chapter-six__paper-layer--blush {
+  background: linear-gradient(145deg, rgba(242, 221, 227, 0.76), rgba(250, 247, 239, 0.82));
+  transform: rotate(0.95deg) translate(4px, 2px);
+  box-shadow: 0 18px 40px rgba(168, 197, 160, 0.14);
+}
+
+.chapter-six__sheet {
+  position: relative;
+  width: 100%;
+  padding: clamp(24px, 4.5vw, 46px) clamp(18px, 4.5vw, 48px) clamp(34px, 5vw, 50px);
+  border-radius: var(--radius-card);
+  background: rgba(250, 247, 239, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 253, 249, 0.94);
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+  text-align: center;
+  transition: box-shadow 0.7s var(--ease-dreamy);
+}
+
+.chapter-six__sheet--celebrating {
+  box-shadow:
+    0 24px 60px rgba(69, 99, 72, 0.16),
+    0 0 42px rgba(242, 221, 227, 0.45),
+    inset 0 1px 0 rgba(255, 253, 249, 0.95);
+}
+
+.chapter-six__inner-frame {
+  position: absolute;
+  inset: 14px;
+  border-radius: calc(var(--radius-card) - 10px);
+  border: 1px solid rgba(168, 197, 160, 0.48);
+  pointer-events: none;
+}
+
+.chapter-six__inner-frame::before,
+.chapter-six__inner-frame::after {
+  content: '';
+  position: absolute;
+  width: 42px;
+  height: 42px;
+  background-repeat: no-repeat;
+  background-size: contain;
+  opacity: 0.56;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none'%3E%3Cpath d='M8 38C12 22 22 12 38 8' stroke='%23A8C5A0' stroke-width='1.8' stroke-linecap='round'/%3E%3Cpath d='M16 26C10 20 12 12 20 12C22 18 20 24 16 26Z' fill='%23A8C5A0' fill-opacity='0.48'/%3E%3Cpath d='M25 18C26 10 34 8 38 14C34 18 29 19 25 18Z' fill='%23F2DDE3'/%3E%3C/svg%3E");
+}
+
+.chapter-six__inner-frame::before {
+  top: 8px;
+  left: 8px;
+}
+
+.chapter-six__inner-frame::after {
+  bottom: 8px;
+  right: 8px;
+  transform: rotate(180deg);
+}
+
+/* Celebration Confetti & Floating Hearts */
+.celebration-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 3;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -18px;
+  opacity: 0;
+  animation-name: confettiFall;
+  animation-timing-function: cubic-bezier(0.25, 0.8, 0.35, 1);
+  animation-fill-mode: forwards;
+}
+
+.confetti-piece--petal {
+  width: 10px;
+  height: 14px;
+  border-radius: 60% 40% 60% 40%;
+}
+
+.confetti-piece--ribbon {
+  width: 7px;
+  height: 16px;
+  border-radius: 3px;
+}
+
+.confetti-piece--dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.confetti-piece--blush {
+  background: #e6aebf;
+}
+
+.confetti-piece--sage {
+  background: #9fc096;
+}
+
+.confetti-piece--gold {
+  background: #e9c676;
+}
+
+.confetti-piece--forest {
+  background: #5b7f5e;
+}
+
+.celebration-float {
+  position: absolute;
+  bottom: 24%;
+  font-size: 1.2rem;
+  opacity: 0;
+  animation: celebrationHeartRise 2.6s var(--ease-dreamy) forwards;
+}
+
+/* Top Navigation */
+.chapter-six__topbar {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: clamp(20px, 3.5vw, 28px);
+}
+
+.chapter-six__nav-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chapter-six__nav-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  background: #fffdf9;
+  border: 1px solid rgba(168, 197, 160, 0.65);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--forest-deep);
+  transition:
+    transform 0.28s var(--ease-dreamy),
+    background-color 0.28s var(--ease-dreamy),
+    color 0.28s var(--ease-dreamy);
+}
+
+.chapter-six__nav-btn--subtle {
+  background: rgba(250, 247, 239, 0.86);
+  color: var(--ink-secondary);
+}
+
+.chapter-six__nav-btn:hover {
+  transform: translateY(-2px);
+  background: #ffffff;
+  color: var(--forest-ink);
+}
+
+.chapter-six__pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 16px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, rgba(230, 239, 226, 0.95), rgba(242, 221, 227, 0.85));
+  border: 1px solid rgba(168, 197, 160, 0.65);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--forest-deep);
+}
+
+/* Header */
+.chapter-six__header {
+  position: relative;
+  z-index: 4;
+  max-width: 660px;
+  margin: 0 auto 12px;
+}
+
+.chapter-six__kicker {
+  font-family: var(--font-script);
+  font-size: clamp(1.35rem, 3vw, 1.65rem);
+  font-weight: 600;
+  color: var(--forest-deep);
+  margin-bottom: 6px;
+}
+
+.chapter-six__title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+  line-height: 1.12;
+  color: var(--forest-deep);
+  margin-bottom: 10px;
+  text-shadow: 0 4px 20px rgba(168, 197, 160, 0.28);
+}
+
+.chapter-six__subtitle {
+  font-size: clamp(0.96rem, 2.2vw, 1.08rem);
+  line-height: 1.6;
+  color: var(--ink-secondary);
+}
+
+/* Cake Stage & Status */
+.chapter-six__cake-stage {
+  position: relative;
+  z-index: 4;
+  margin-bottom: 18px;
+}
+
+.chapter-six__candle-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 18px;
+  border-radius: var(--radius-pill);
+  background: #fffdf9;
+  border: 1px solid rgba(168, 197, 160, 0.65);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--forest-deep);
+  box-shadow: 0 6px 18px rgba(69, 99, 72, 0.08);
+  transition: background-color 0.4s var(--ease-dreamy), border-color 0.4s var(--ease-dreamy);
+}
+
+.chapter-six__candle-status--done {
+  background: linear-gradient(135deg, rgba(230, 239, 226, 0.95), rgba(242, 221, 227, 0.72));
+  border-color: var(--forest-deep);
+}
+
+/* Birthday Surprise Card (revealed once all 5 candles are blown out) */
+.birthday-surprise {
+  position: relative;
+  z-index: 4;
+  margin-top: 24px;
+  animation: surpriseReveal 0.8s var(--ease-dreamy) both;
+}
+
+.birthday-surprise__card {
+  position: relative;
+  max-width: 620px;
+  margin: 0 auto 26px;
+  padding: clamp(22px, 4vw, 34px) clamp(18px, 4vw, 34px);
+  border-radius: 24px;
+  background: linear-gradient(180deg, #fffdf9 0%, #faf7ef 100%);
+  border: 1px solid rgba(168, 197, 160, 0.72);
+  box-shadow:
+    0 18px 40px rgba(69, 99, 72, 0.12),
+    0 0 28px rgba(242, 221, 227, 0.35);
+}
+
+.birthday-surprise__glow {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at 50% 0%,
+    rgba(245, 226, 174, 0.24) 0%,
+    transparent 65%
+  );
+  pointer-events: none;
+}
+
+.birthday-surprise__line {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-display);
+  font-size: clamp(1.16rem, 2.5vw, 1.36rem);
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--ink-primary);
+  margin-bottom: 14px;
+}
+
+.birthday-surprise__line--lead {
+  font-family: var(--font-script);
+  font-size: clamp(1.45rem, 3.2vw, 1.78rem);
+  color: var(--forest-deep);
+}
+
+.birthday-surprise__line--closing {
+  margin-bottom: 0;
+  padding-top: 8px;
+  color: var(--forest-deep);
+  font-weight: 700;
+}
+
+/* Glowing Next Chapter Button */
+.chapter-six__footer {
+  display: flex;
+  justify-content: center;
+}
+
+.chapter-six__cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 34px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, #456348 0%, #56795a 55%, #6b8e6e 100%);
+  color: #fffdf9;
+  font-size: clamp(0.95rem, 2.2vw, 1.04rem);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  box-shadow:
+    0 12px 28px rgba(69, 99, 72, 0.3),
+    0 0 24px rgba(168, 197, 160, 0.52),
+    inset 0 1px 1px rgba(255, 253, 249, 0.45);
+  overflow: hidden;
+  transition:
+    transform 0.35s var(--ease-dreamy),
+    box-shadow 0.35s var(--ease-dreamy);
+}
+
+.chapter-six__cta:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow:
+    0 18px 36px rgba(69, 99, 72, 0.36),
+    0 0 32px rgba(242, 221, 227, 0.65),
+    inset 0 1px 1px rgba(255, 253, 249, 0.6);
+}
+
+.chapter-six__cta:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.chapter-six__cta-shimmer {
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 80%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.34) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-18deg);
+  animation: ch6Shimmer 4.2s ease-in-out infinite;
+}
+
+.chapter-six__cta-label {
+  position: relative;
+  z-index: 1;
+}
+
+/* Entrance Choreography */
+.chapter-six__reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  animation: ch6Reveal 0.8s var(--ease-dreamy) forwards;
+}
+
+.chapter-six__reveal--1 {
+  animation-delay: 0.05s;
+}
+.chapter-six__reveal--2 {
+  animation-delay: 0.14s;
+}
+.chapter-six__reveal--3 {
+  animation-delay: 0.24s;
+}
+
+@keyframes ch6Reveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes surpriseReveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes confettiFall {
+  0% {
+    opacity: 0;
+    transform: translateY(0) rotate(0deg);
+  }
+  15% {
+    opacity: 0.92;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(460px) rotate(320deg);
+  }
+}
+
+@keyframes celebrationHeartRise {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.75);
+  }
+  25% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-180px) scale(1.25);
+  }
+}
+
+@keyframes ch6Shimmer {
+  0%,
+  55% {
+    left: -120%;
+  }
+  100% {
+    left: 160%;
+  }
+}
+
+@media (max-width: 480px) {
+  .chapter-six {
+    padding: 4px 0 8px;
+  }
+
+  .chapter-six__sheet {
+    padding: 22px 16px 28px;
+    border-radius: 26px;
+  }
+
+  .chapter-six__inner-frame {
+    inset: 10px;
+    border-radius: 18px;
+  }
+
+  .chapter-six__cta {
+    width: 100%;
+    max-width: 310px;
+    padding: 14px 20px;
+  }
+}

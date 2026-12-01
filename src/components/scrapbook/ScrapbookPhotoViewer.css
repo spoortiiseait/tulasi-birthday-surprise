@@ -1,0 +1,237 @@
+.scrapbook-viewer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.scrapbook-viewer__stage {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 12px 6px 4px;
+}
+
+/* Floating hearts & sparkles on photo change */
+.scrapbook-viewer__sparkles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+  overflow: hidden;
+}
+
+.scrapbook-viewer__sparkle {
+  position: absolute;
+  bottom: 18%;
+  font-size: 1.05rem;
+  opacity: 0;
+  animation: viewerSparkleRise 1.15s var(--ease-dreamy) forwards;
+}
+
+/* Polaroid Frame */
+.scrapbook-polaroid {
+  position: relative;
+  width: 100%;
+  max-width: 370px;
+  margin: 0;
+  padding: 14px 14px 20px;
+  border-radius: 12px;
+  background: #fffdf9;
+  border: 1px solid rgba(168, 197, 160, 0.72);
+  box-shadow:
+    0 18px 36px rgba(69, 99, 72, 0.14),
+    0 4px 12px rgba(242, 221, 227, 0.35);
+  transform: rotate(var(--polaroid-tilt, -1deg));
+  transition: box-shadow 0.35s var(--ease-dreamy);
+}
+
+.scrapbook-polaroid__tape {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%) rotate(1.5deg);
+  z-index: 3;
+}
+
+.scrapbook-polaroid__window {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 8px;
+  overflow: hidden;
+  background: linear-gradient(145deg, rgba(230, 239, 226, 0.55), rgba(242, 221, 227, 0.38));
+  border: 1px solid rgba(220, 229, 214, 0.85);
+}
+
+.scrapbook-polaroid__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  background: rgba(250, 247, 239, 0.95);
+}
+
+.scrapbook-polaroid__caption {
+  margin-top: 14px;
+  font-family: var(--font-script);
+  font-size: clamp(1.24rem, 3vw, 1.46rem);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--forest-deep);
+  text-align: center;
+}
+
+/* Smooth animated transitions (fade + slight zoom + slide + rotation) */
+.scrapbook-polaroid--enter-next {
+  animation: polaroidEnterNext 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.scrapbook-polaroid--enter-prev {
+  animation: polaroidEnterPrev 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes polaroidEnterNext {
+  0% {
+    opacity: 0;
+    transform: translateX(26px) scale(0.94) rotate(2.5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1) rotate(var(--polaroid-tilt, -1deg));
+  }
+}
+
+@keyframes polaroidEnterPrev {
+  0% {
+    opacity: 0;
+    transform: translateX(-26px) scale(0.94) rotate(-2.5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1) rotate(var(--polaroid-tilt, -1deg));
+  }
+}
+
+@keyframes viewerSparkleRise {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.7);
+  }
+  28% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-75px) scale(1.18);
+  }
+}
+
+/* Navigation Controls */
+.scrapbook-viewer__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.scrapbook-viewer__nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 18px;
+  border-radius: var(--radius-pill);
+  background: #fffdf9;
+  border: 1px solid rgba(168, 197, 160, 0.72);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--forest-deep);
+  touch-action: manipulation;
+  box-shadow: 0 6px 16px rgba(69, 99, 72, 0.08);
+  transition:
+    transform 0.25s var(--ease-dreamy),
+    background-color 0.25s var(--ease-dreamy),
+    opacity 0.25s var(--ease-dreamy);
+}
+
+.scrapbook-viewer__nav-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: rgba(230, 239, 226, 0.9);
+}
+
+.scrapbook-viewer__nav-btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.scrapbook-viewer__nav-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.scrapbook-viewer__counter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 62px;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, rgba(230, 239, 226, 0.92), rgba(242, 221, 227, 0.72));
+  border: 1px solid rgba(168, 197, 160, 0.65);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--forest-deep);
+}
+
+/* Ending message on last photo */
+.scrapbook-viewer__ending {
+  margin-top: 2px;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, rgba(230, 239, 226, 0.85), rgba(242, 221, 227, 0.65));
+  border: 1px solid rgba(168, 197, 160, 0.65);
+  font-family: var(--font-script);
+  font-size: clamp(1.18rem, 2.8vw, 1.38rem);
+  font-weight: 600;
+  color: var(--forest-deep);
+  text-align: center;
+  animation: viewerEndingIn 0.55s var(--ease-dreamy) both;
+}
+
+@keyframes viewerEndingIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Mobile Responsive */
+@media (max-width: 480px) {
+  .scrapbook-polaroid {
+    max-width: 310px;
+    padding: 11px 11px 16px;
+  }
+
+  .scrapbook-viewer__controls {
+    gap: 8px;
+  }
+
+  .scrapbook-viewer__nav-btn {
+    padding: 8px 13px;
+    font-size: 0.8rem;
+  }
+
+  .scrapbook-viewer__counter {
+    min-width: 54px;
+    padding: 6px 10px;
+    font-size: 0.78rem;
+  }
+}

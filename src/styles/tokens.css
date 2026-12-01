@@ -1,0 +1,57 @@
+:root {
+  /* Botanical Storybook Palette */
+  --sage-soft: #e6efe2;
+  --sage-garden: #a8c5a0;
+  --forest-deep: #456348;
+  --forest-ink: #2f4632;
+  --forest-muted: #627b64;
+  --cream-warm: #faf7ef;
+  --blush-pink: #f2dde3;
+  --blush-accent: #c97d93;
+  --soft-white: #fffdf9;
+
+  /* Mapped Theme Tokens */
+  --bg-cream: #faf7ef;
+  --bg-blush: #f2dde3;
+  --bg-lavender: #e6efe2;
+
+  --rose-50: #fffdf9;
+  --rose-100: #f2dde3;
+  --rose-200: #e8c6d0;
+  --rose-300: #dca4b5;
+  --rose-400: #c97d93;
+  --rose-500: #456348;
+
+  --lavender-100: #e6efe2;
+  --lavender-200: #cfe0ca;
+  --lavender-300: #a8c5a0;
+  --lavender-400: #7da377;
+
+  --gold-glow: #f5e2ae;
+  --gold-warm: #cfa659;
+
+  /* Ink & Text */
+  --ink-primary: #2f4632;
+  --ink-secondary: #4c644f;
+  --ink-muted: #748b76;
+
+  /* Glass & Surfaces */
+  --card-surface: rgba(250, 247, 239, 0.82);
+  --card-border: rgba(255, 253, 249, 0.92);
+  --card-shadow:
+    0 24px 60px rgba(69, 99, 72, 0.12),
+    0 6px 20px rgba(168, 197, 160, 0.16),
+    inset 0 1px 0 rgba(255, 253, 249, 0.95);
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-script: 'Caveat', cursive;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Spacing & Radii */
+  --radius-card: 32px;
+  --radius-pill: 999px;
+
+  /* Transitions */
+  --ease-dreamy: cubic-bezier(0.22, 1, 0.36, 1);
+}

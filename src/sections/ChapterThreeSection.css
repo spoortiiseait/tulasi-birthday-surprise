@@ -1,0 +1,953 @@
+.chapter-three {
+  position: relative;
+  width: 100%;
+  padding: 10px 6px 14px;
+}
+
+/* Layered botanical paper sheets */
+.chapter-three__paper-layer {
+  position: absolute;
+  inset: 12px 10px;
+  border-radius: var(--radius-card);
+  border: 1px solid rgba(255, 253, 249, 0.8);
+  pointer-events: none;
+}
+
+.chapter-three__paper-layer--sage {
+  background: linear-gradient(145deg, rgba(168, 197, 160, 0.42), rgba(230, 239, 226, 0.78));
+  transform: rotate(-1.15deg) translate(-4px, 4px);
+  box-shadow: 0 18px 40px rgba(69, 99, 72, 0.1);
+}
+
+.chapter-three__paper-layer--blush {
+  background: linear-gradient(145deg, rgba(242, 221, 227, 0.76), rgba(250, 247, 239, 0.82));
+  transform: rotate(1deg) translate(4px, 2px);
+  box-shadow: 0 18px 40px rgba(168, 197, 160, 0.14);
+}
+
+.chapter-three__sheet {
+  position: relative;
+  width: 100%;
+  padding: clamp(24px, 4.5vw, 46px) clamp(18px, 4.5vw, 48px) clamp(34px, 5vw, 50px);
+  border-radius: var(--radius-card);
+  background: rgba(250, 247, 239, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 253, 249, 0.94);
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+  text-align: center;
+}
+
+.chapter-three__inner-frame {
+  position: absolute;
+  inset: 14px;
+  border-radius: calc(var(--radius-card) - 10px);
+  border: 1px solid rgba(168, 197, 160, 0.48);
+  pointer-events: none;
+}
+
+.chapter-three__inner-frame::before,
+.chapter-three__inner-frame::after {
+  content: '';
+  position: absolute;
+  width: 42px;
+  height: 42px;
+  background-repeat: no-repeat;
+  background-size: contain;
+  opacity: 0.56;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none'%3E%3Cpath d='M8 38C12 22 22 12 38 8' stroke='%23A8C5A0' stroke-width='1.8' stroke-linecap='round'/%3E%3Cpath d='M16 26C10 20 12 12 20 12C22 18 20 24 16 26Z' fill='%23A8C5A0' fill-opacity='0.48'/%3E%3Cpath d='M25 18C26 10 34 8 38 14C34 18 29 19 25 18Z' fill='%23F2DDE3'/%3E%3C/svg%3E");
+}
+
+.chapter-three__inner-frame::before {
+  top: 8px;
+  left: 8px;
+}
+
+.chapter-three__inner-frame::after {
+  bottom: 8px;
+  right: 8px;
+  transform: rotate(180deg);
+}
+
+/* Ambient Sparkles */
+.chapter-three__ambient {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.chapter-three__sparkle {
+  position: absolute;
+  opacity: 0.5;
+  animation: ch3Float 4.8s ease-in-out infinite alternate;
+}
+
+.chapter-three__sparkle--1 {
+  top: 90px;
+  left: 34px;
+  color: var(--gold-warm);
+  font-size: 0.95rem;
+}
+
+.chapter-three__sparkle--2 {
+  top: 136px;
+  right: 34px;
+  color: var(--blush-accent);
+  font-size: 1rem;
+  animation-delay: 1.2s;
+}
+
+.chapter-three__sparkle--3 {
+  bottom: 94px;
+  left: 38px;
+  color: var(--sage-garden);
+  font-size: 0.9rem;
+  animation-delay: 2s;
+}
+
+/* Topbar */
+.chapter-three__topbar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: clamp(20px, 3.5vw, 28px);
+}
+
+.chapter-three__nav-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chapter-three__nav-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  background: #fffdf9;
+  border: 1px solid rgba(168, 197, 160, 0.65);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--forest-deep);
+  transition:
+    transform 0.28s var(--ease-dreamy),
+    background-color 0.28s var(--ease-dreamy),
+    color 0.28s var(--ease-dreamy);
+}
+
+.chapter-three__nav-btn--subtle {
+  background: rgba(250, 247, 239, 0.86);
+  color: var(--ink-secondary);
+}
+
+.chapter-three__nav-btn:hover {
+  transform: translateY(-2px);
+  background: #ffffff;
+  color: var(--forest-ink);
+}
+
+.chapter-three__pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 16px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, rgba(230, 239, 226, 0.95), rgba(242, 221, 227, 0.85));
+  border: 1px solid rgba(168, 197, 160, 0.65);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--forest-deep);
+}
+
+/* Header */
+.chapter-three__header {
+  position: relative;
+  z-index: 2;
+  max-width: 660px;
+  margin: 0 auto clamp(22px, 3.5vw, 30px);
+}
+
+.chapter-three__kicker {
+  font-family: var(--font-script);
+  font-size: clamp(1.35rem, 3vw, 1.65rem);
+  font-weight: 600;
+  color: var(--forest-deep);
+  margin-bottom: 6px;
+}
+
+.chapter-three__title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+  line-height: 1.12;
+  color: var(--forest-deep);
+  text-shadow: 0 4px 20px rgba(168, 197, 160, 0.28);
+}
+
+/* PART ONE: LITTLE THINGS I LOVE ABOUT YOU */
+.chapter-three__part-one {
+  position: relative;
+  z-index: 2;
+}
+
+.part-one__intro-box {
+  max-width: 640px;
+  margin: 0 auto clamp(24px, 4vw, 32px);
+  padding: clamp(18px, 3vw, 24px);
+  border-radius: 24px;
+  background: linear-gradient(160deg, #fffdf9 0%, rgba(230, 239, 226, 0.72) 100%);
+  border: 1px solid rgba(168, 197, 160, 0.62);
+  box-shadow: 0 10px 26px rgba(69, 99, 72, 0.07);
+}
+
+.part-one__heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.48rem, 3.2vw, 1.9rem);
+  font-weight: 700;
+  color: var(--forest-deep);
+  margin-bottom: 8px;
+}
+
+.part-one__intro {
+  font-size: clamp(0.95rem, 2.2vw, 1.04rem);
+  line-height: 1.65;
+  color: var(--ink-secondary);
+  margin-bottom: 12px;
+}
+
+.part-one__progress {
+  display: inline-flex;
+  padding: 5px 14px;
+  border-radius: var(--radius-pill);
+  background: #fffdf9;
+  border: 1px solid rgba(168, 197, 160, 0.55);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--forest-deep);
+}
+
+/* Six Scrapbook Note Cards Grid */
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2.8vw, 22px);
+  align-items: start;
+}
+
+.love-note {
+  position: relative;
+  width: 100%;
+  padding: 22px 20px 18px;
+  border-radius: 22px;
+  background: linear-gradient(165deg, #fffdf9 0%, #faf7ef 100%);
+  border: 1px solid rgba(168, 197, 160, 0.65);
+  box-shadow:
+    0 12px 26px rgba(69, 99, 72, 0.08),
+    inset 0 1px 0 rgba(255, 253, 249, 0.95);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  transition:
+    transform 0.32s var(--ease-dreamy),
+    box-shadow 0.32s var(--ease-dreamy),
+    border-color 0.32s var(--ease-dreamy),
+    background 0.32s var(--ease-dreamy);
+  animation: noteAppear 0.7s var(--ease-dreamy) var(--note-delay, 0s) both;
+}
+
+.love-note:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 34px rgba(69, 99, 72, 0.14);
+}
+
+.love-note:active {
+  transform: scale(0.985);
+}
+
+.love-note--open {
+  background: linear-gradient(165deg, #fffdf9 0%, rgba(230, 239, 226, 0.55) 60%, rgba(242, 221, 227, 0.45) 100%);
+  border-color: var(--forest-deep);
+  box-shadow:
+    0 18px 36px rgba(69, 99, 72, 0.15),
+    0 0 0 3px rgba(168, 197, 160, 0.3);
+}
+
+/* Washi Tape on Notes & Frame */
+.note-tape {
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2.5deg);
+  width: 62px;
+  height: 18px;
+  border-radius: 3px;
+  opacity: 0.85;
+  box-shadow: 0 2px 6px rgba(69, 99, 72, 0.12);
+  pointer-events: none;
+}
+
+.note-tape--rose {
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(242, 221, 227, 0.95),
+    rgba(242, 221, 227, 0.95) 6px,
+    rgba(255, 253, 249, 0.92) 6px,
+    rgba(255, 253, 249, 0.92) 12px
+  );
+}
+
+.note-tape--sage {
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(168, 197, 160, 0.65),
+    rgba(168, 197, 160, 0.65) 6px,
+    rgba(230, 239, 226, 0.92) 6px,
+    rgba(230, 239, 226, 0.92) 12px
+  );
+}
+
+.note-tape--cream {
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(250, 247, 239, 0.95),
+    rgba(250, 247, 239, 0.95) 6px,
+    rgba(230, 239, 226, 0.85) 6px,
+    rgba(230, 239, 226, 0.85) 12px
+  );
+}
+
+.love-note__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.love-note__num {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--forest-deep);
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(230, 239, 226, 0.85);
+}
+
+.love-note__stamp {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(242, 221, 227, 0.68);
+  border: 1px solid rgba(255, 253, 249, 0.9);
+  font-size: 0.95rem;
+  transition: transform 0.35s var(--ease-dreamy);
+}
+
+.love-note--open .love-note__stamp {
+  transform: rotate(12deg) scale(1.08);
+}
+
+.love-note__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.28rem, 2.5vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.24;
+  color: var(--forest-deep);
+}
+
+/* Smooth Unfold Animation (Mobile & Android safe) */
+.love-note__body-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.42s var(--ease-dreamy),
+    opacity 0.36s var(--ease-dreamy);
+}
+
+.love-note--open .love-note__body-wrap {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.love-note__body-inner {
+  overflow: hidden;
+}
+
+.love-note__divider {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 10px;
+  color: var(--sage-garden);
+  font-size: 0.8rem;
+}
+
+.love-note__divider::before,
+.love-note__divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(168, 197, 160, 0.55);
+}
+
+.love-note__message {
+  font-size: 0.93rem;
+  line-height: 1.66;
+  color: var(--ink-secondary);
+  padding-bottom: 4px;
+}
+
+.love-note__footer {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(168, 197, 160, 0.48);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.love-note__hint {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--forest-deep);
+  letter-spacing: 0.02em;
+}
+
+.love-note__seal {
+  font-size: 0.95rem;
+  color: var(--blush-accent);
+}
+
+/* Botanical Section Divider */
+.chapter-three__transition-divider {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: clamp(32px, 5vw, 46px) auto;
+  max-width: 540px;
+}
+
+.chapter-three__divider-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(168, 197, 160, 0.1),
+    rgba(168, 197, 160, 0.75),
+    rgba(168, 197, 160, 0.1)
+  );
+}
+
+.chapter-three__divider-leaf {
+  font-size: 0.95rem;
+  letter-spacing: 0.14em;
+  color: var(--forest-deep);
+}
+
+/* PART TWO: OUR LITTLE PLACE (PEACEFUL SANCTUARY) */
+.sanctuary {
+  position: relative;
+  z-index: 2;
+  padding: clamp(24px, 4.5vw, 38px) clamp(18px, 4vw, 34px);
+  border-radius: 28px;
+  background: linear-gradient(
+    165deg,
+    rgba(230, 239, 226, 0.78) 0%,
+    rgba(250, 247, 239, 0.95) 54%,
+    rgba(242, 221, 227, 0.45) 100%
+  );
+  border: 1px solid rgba(168, 197, 160, 0.68);
+  box-shadow:
+    0 18px 40px rgba(69, 99, 72, 0.1),
+    inset 0 1px 0 rgba(255, 253, 249, 0.95);
+  overflow: hidden;
+  transition: box-shadow 0.7s var(--ease-dreamy);
+}
+
+.sanctuary--revealed {
+  box-shadow:
+    0 22px 48px rgba(69, 99, 72, 0.14),
+    0 0 38px rgba(245, 226, 174, 0.35),
+    inset 0 1px 0 rgba(255, 253, 249, 0.98);
+}
+
+.sanctuary__sunlight {
+  position: absolute;
+  width: min(76vw, 460px);
+  height: min(76vw, 460px);
+  top: -120px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(250, 240, 204, 0.68) 0%,
+    rgba(250, 247, 239, 0.25) 52%,
+    rgba(250, 247, 239, 0) 74%
+  );
+  pointer-events: none;
+  transition: transform 0.9s var(--ease-dreamy), opacity 0.9s var(--ease-dreamy);
+}
+
+.sanctuary--revealed .sanctuary__sunlight {
+  transform: translateX(-50%) scale(1.16);
+}
+
+.sanctuary__particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.sanctuary__petal {
+  position: absolute;
+  font-size: 0.95rem;
+  opacity: 0.45;
+  animation: petalDrift 6.5s ease-in-out infinite alternate;
+}
+
+.sanctuary__petal--1 {
+  top: 22px;
+  left: 24px;
+}
+
+.sanctuary__petal--2 {
+  top: 30px;
+  right: 26px;
+  animation-delay: 1.3s;
+}
+
+.sanctuary__petal--3 {
+  bottom: 24px;
+  left: 28px;
+  color: var(--gold-warm);
+  animation-delay: 2s;
+}
+
+.sanctuary__petal--4 {
+  bottom: 26px;
+  right: 28px;
+  animation-delay: 0.8s;
+}
+
+.sanctuary--revealed .sanctuary__petal {
+  opacity: 0.78;
+}
+
+.sanctuary__header {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 22px;
+}
+
+.sanctuary__tag {
+  display: inline-flex;
+  padding: 5px 14px;
+  margin-bottom: 10px;
+  border-radius: var(--radius-pill);
+  background: #fffdf9;
+  border: 1px solid rgba(168, 197, 160, 0.6);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--forest-deep);
+}
+
+.sanctuary__heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 3.8vw, 2.2rem);
+  font-weight: 700;
+  color: var(--forest-deep);
+}
+
+/* Temple Scrapbook Photo Frame */
+.temple-frame {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 390px;
+  margin: 0 auto 24px;
+  padding: 13px 13px 18px;
+  border-radius: 14px;
+  background: #fffdf9;
+  border: 1px solid rgba(168, 197, 160, 0.68);
+  box-shadow:
+    0 16px 34px rgba(69, 99, 72, 0.12),
+    0 4px 12px rgba(168, 197, 160, 0.14);
+}
+
+.temple-frame__tape {
+  width: 78px;
+}
+
+.temple-frame__window {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(168, 197, 160, 0.48);
+  background: #faf7ef;
+}
+
+.temple-frame__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.temple-frame__caption {
+  margin-top: 11px;
+  font-family: var(--font-script);
+  font-size: 1.28rem;
+  color: var(--ink-secondary);
+}
+
+.temple-placeholder {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(155deg, #faf7ef 0%, #e6efe2 58%, #f2dde3 100%);
+}
+
+.temple-placeholder__glow {
+  position: absolute;
+  width: 130px;
+  height: 130px;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 253, 249, 0.92) 0%, rgba(255, 253, 249, 0) 70%);
+  pointer-events: none;
+}
+
+.temple-placeholder__botanical {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 210px;
+  height: auto;
+  flex: 1;
+}
+
+.temple-placeholder__meta {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.temple-placeholder__place {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--forest-deep);
+}
+
+.temple-placeholder__hint {
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+}
+
+/* Interactive "Our favourite place 🌿" Button */
+.sanctuary__action {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 10px;
+}
+
+.sanctuary__reveal-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 28px;
+  border-radius: var(--radius-pill);
+  background: #fffdf9;
+  border: 1.5px solid var(--forest-deep);
+  color: var(--forest-deep);
+  font-size: 0.95rem;
+  font-weight: 600;
+  box-shadow: 0 10px 24px rgba(69, 99, 72, 0.14);
+  transition:
+    transform 0.32s var(--ease-dreamy),
+    background-color 0.32s var(--ease-dreamy),
+    color 0.32s var(--ease-dreamy),
+    box-shadow 0.32s var(--ease-dreamy);
+}
+
+.sanctuary__reveal-btn:hover {
+  transform: translateY(-2px);
+  background: var(--forest-deep);
+  color: #fffdf9;
+  box-shadow: 0 14px 28px rgba(69, 99, 72, 0.22);
+}
+
+.sanctuary--revealed .sanctuary__reveal-btn {
+  background: rgba(230, 239, 226, 0.95);
+  border-color: rgba(69, 99, 72, 0.55);
+}
+
+/* Smooth Peaceful Memory Reveal */
+.sanctuary__memory-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.65s var(--ease-dreamy),
+    opacity 0.55s var(--ease-dreamy);
+}
+
+.sanctuary__memory-wrap--open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.sanctuary__memory-inner {
+  overflow: hidden;
+}
+
+.sanctuary__memory-card {
+  position: relative;
+  max-width: 620px;
+  margin: 18px auto 0;
+  padding: clamp(22px, 4vw, 32px) clamp(18px, 4vw, 32px);
+  border-radius: 22px;
+  background: #fffdf9;
+  border: 1px solid rgba(168, 197, 160, 0.62);
+  box-shadow:
+    0 14px 32px rgba(69, 99, 72, 0.1),
+    inset 0 0 28px rgba(245, 226, 174, 0.2);
+  text-align: center;
+}
+
+.sanctuary__memory-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at 50% 0%,
+    rgba(245, 226, 174, 0.25) 0%,
+    transparent 65%
+  );
+  pointer-events: none;
+}
+
+.sanctuary__paragraph {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-display);
+  font-size: clamp(1.16rem, 2.5vw, 1.34rem);
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--ink-primary);
+  margin-bottom: 14px;
+}
+
+.sanctuary__closing-line {
+  position: relative;
+  z-index: 1;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(168, 197, 160, 0.6);
+  font-family: var(--font-script);
+  font-size: clamp(1.42rem, 3.2vw, 1.72rem);
+  font-weight: 600;
+  color: var(--forest-deep);
+}
+
+/* Chapter Three Footer */
+.chapter-three__footer {
+  position: relative;
+  z-index: 2;
+  margin-top: clamp(30px, 5vw, 42px);
+  padding-top: 22px;
+  border-top: 1px dashed rgba(168, 197, 160, 0.65);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.chapter-three__concluding-line {
+  max-width: 560px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.14rem, 2.6vw, 1.35rem);
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.chapter-three__cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 34px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, #456348 0%, #56795a 55%, #6b8e6e 100%);
+  color: #fffdf9;
+  font-size: clamp(0.95rem, 2.2vw, 1.04rem);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  box-shadow:
+    0 12px 28px rgba(69, 99, 72, 0.28),
+    0 4px 12px rgba(168, 197, 160, 0.32),
+    inset 0 1px 1px rgba(255, 253, 249, 0.4);
+  overflow: hidden;
+  transition:
+    transform 0.35s var(--ease-dreamy),
+    box-shadow 0.35s var(--ease-dreamy);
+}
+
+.chapter-three__cta:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow:
+    0 18px 36px rgba(69, 99, 72, 0.34),
+    0 8px 18px rgba(168, 197, 160, 0.38),
+    inset 0 1px 1px rgba(255, 253, 249, 0.55);
+}
+
+.chapter-three__cta:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.chapter-three__cta-shimmer {
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 80%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.32) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-18deg);
+  animation: ch3Shimmer 4.5s ease-in-out infinite;
+}
+
+.chapter-three__cta-label {
+  position: relative;
+  z-index: 1;
+}
+
+/* Entrance Choreography */
+.chapter-three__reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  animation: ch3Reveal 0.8s var(--ease-dreamy) forwards;
+}
+
+.chapter-three__reveal--1 {
+  animation-delay: 0.05s;
+}
+.chapter-three__reveal--2 {
+  animation-delay: 0.14s;
+}
+.chapter-three__reveal--3 {
+  animation-delay: 0.24s;
+}
+.chapter-three__reveal--4 {
+  animation-delay: 0.36s;
+}
+.chapter-three__reveal--5 {
+  animation-delay: 0.46s;
+}
+
+@keyframes ch3Reveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes noteAppear {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ch3Float {
+  from {
+    transform: translateY(0) rotate(-6deg);
+  }
+  to {
+    transform: translateY(-9px) rotate(6deg);
+  }
+}
+
+@keyframes petalDrift {
+  from {
+    transform: translateY(0) rotate(-5deg);
+  }
+  to {
+    transform: translateY(-10px) rotate(7deg);
+  }
+}
+
+@keyframes ch3Shimmer {
+  0%,
+  55% {
+    left: -120%;
+  }
+  100% {
+    left: 160%;
+  }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 700px) {
+  .notes-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .chapter-three {
+    padding: 4px 0 8px;
+  }
+
+  .chapter-three__sheet {
+    padding: 22px 16px 28px;
+    border-radius: 26px;
+  }
+
+  .chapter-three__inner-frame {
+    inset: 10px;
+    border-radius: 18px;
+  }
+
+  .chapter-three__cta,
+  .sanctuary__reveal-btn {
+    width: 100%;
+    max-width: 310px;
+  }
+}

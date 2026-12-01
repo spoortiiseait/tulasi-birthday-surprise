@@ -1,0 +1,257 @@
+.dreamy-bg {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Delicate botanical leaf & blossom accents */
+.dreamy-bg::before,
+.dreamy-bg::after {
+  content: '';
+  position: absolute;
+  width: clamp(120px, 18vw, 210px);
+  height: clamp(120px, 18vw, 210px);
+  background-repeat: no-repeat;
+  background-size: contain;
+  opacity: 0.42;
+  pointer-events: none;
+}
+
+.dreamy-bg::before {
+  top: 4%;
+  right: 3%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' fill='none'%3E%3Cpath d='M95 16C74 28 58 50 42 88' stroke='%23A8C5A0' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M78 34C64 24 52 28 50 42C62 46 74 42 78 34Z' fill='%23A8C5A0' fill-opacity='0.45'/%3E%3Cpath d='M84 44C96 36 106 42 104 54C93 56 84 52 84 44Z' fill='%23A8C5A0' fill-opacity='0.38'/%3E%3Cpath d='M62 56C47 48 36 54 36 66C48 68 58 64 62 56Z' fill='%23A8C5A0' fill-opacity='0.4'/%3E%3Ccircle cx='96' cy='18' r='5' fill='%23F2DDE3'/%3E%3Ccircle cx='96' cy='18' r='2' fill='%23FAF7EF'/%3E%3C/svg%3E");
+  animation: leafSway 14s ease-in-out infinite alternate;
+}
+
+.dreamy-bg::after {
+  bottom: 4%;
+  left: 3%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' fill='none'%3E%3Cpath d='M24 102C44 86 60 66 76 30' stroke='%23A8C5A0' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M40 84C54 94 66 88 68 74C56 70 44 74 40 84Z' fill='%23A8C5A0' fill-opacity='0.42'/%3E%3Cpath d='M36 70C24 76 16 68 18 56C29 56 36 62 36 70Z' fill='%23A8C5A0' fill-opacity='0.36'/%3E%3Cpath d='M56 58C70 64 82 58 82 46C70 44 60 50 56 58Z' fill='%23A8C5A0' fill-opacity='0.4'/%3E%3Ccircle cx='78' cy='28' r='5.5' fill='%23F2DDE3'/%3E%3Ccircle cx='78' cy='28' r='2.2' fill='%23FAF7EF'/%3E%3C/svg%3E");
+  animation: leafSway 16s ease-in-out infinite alternate-reverse;
+}
+
+.dreamy-bg__aurora {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(72px);
+  opacity: 0.72;
+  transition: transform 1.2s var(--ease-dreamy), opacity 1.2s var(--ease-dreamy);
+}
+
+.dreamy-bg__aurora--pink {
+  width: min(72vw, 640px);
+  height: min(72vw, 640px);
+  top: -16%;
+  left: -12%;
+  background: radial-gradient(circle, rgba(168, 197, 160, 0.52) 0%, rgba(168, 197, 160, 0) 72%);
+  animation: auroraFloatA 16s ease-in-out infinite alternate;
+}
+
+.dreamy-bg__aurora--lavender {
+  width: min(78vw, 680px);
+  height: min(78vw, 680px);
+  bottom: -18%;
+  right: -12%;
+  background: radial-gradient(circle, rgba(242, 221, 227, 0.72) 0%, rgba(242, 221, 227, 0) 72%);
+  animation: auroraFloatB 18s ease-in-out infinite alternate;
+}
+
+.dreamy-bg__aurora--cream {
+  width: min(55vw, 480px);
+  height: min(55vw, 480px);
+  top: 28%;
+  left: 30%;
+  background: radial-gradient(circle, rgba(250, 247, 239, 0.78) 0%, rgba(250, 247, 239, 0) 70%);
+  animation: auroraFloatC 14s ease-in-out infinite alternate;
+}
+
+.dreamy-bg--burst .dreamy-bg__aurora--pink,
+.dreamy-bg--burst .dreamy-bg__aurora--lavender {
+  transform: scale(1.12);
+  opacity: 0.85;
+}
+
+/* Clouds */
+.dreamy-bg__cloud {
+  position: absolute;
+  opacity: 0.88;
+  filter: drop-shadow(0 12px 24px rgba(69, 99, 72, 0.07));
+}
+
+.dreamy-bg__cloud--top-left {
+  width: clamp(160px, 28vw, 310px);
+  top: 6%;
+  left: -3%;
+  animation: cloudDriftRight 20s ease-in-out infinite alternate;
+}
+
+.dreamy-bg__cloud--top-right {
+  width: clamp(150px, 25vw, 290px);
+  top: 10%;
+  right: -4%;
+  animation: cloudDriftLeft 22s ease-in-out infinite alternate;
+}
+
+.dreamy-bg__cloud--bottom {
+  width: clamp(210px, 34vw, 380px);
+  bottom: -2%;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: cloudBob 15s ease-in-out infinite alternate;
+}
+
+/* Twinkling 4-point stars */
+.dreamy-bg__star {
+  position: absolute;
+  animation: starTwinkle ease-in-out infinite;
+  filter: drop-shadow(0 0 6px currentColor);
+}
+
+.dreamy-bg__star--gold {
+  color: #e4bf74;
+}
+
+.dreamy-bg__star--rose {
+  color: #e3aab9;
+}
+
+.dreamy-bg__star--lavender {
+  color: #93b78b;
+}
+
+/* Floating sparkle orbs */
+.dreamy-bg__orb {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffdf9 0%, rgba(242, 221, 227, 0.78) 55%, rgba(230, 239, 226, 0) 100%);
+  box-shadow: 0 0 12px rgba(255, 253, 249, 0.92);
+  animation: orbFloat ease-in-out infinite;
+}
+
+/* Rising soft blush hearts */
+.dreamy-bg__heart {
+  position: absolute;
+  color: #e2a4b5;
+  opacity: 0;
+  filter: drop-shadow(0 2px 6px rgba(201, 125, 147, 0.22));
+  animation: heartRise ease-in-out infinite;
+}
+
+@keyframes leafSway {
+  0% {
+    transform: rotate(-3deg) translateY(0);
+  }
+  100% {
+    transform: rotate(4deg) translateY(8px);
+  }
+}
+
+@keyframes auroraFloatA {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(36px, 24px) scale(1.08);
+  }
+}
+
+@keyframes auroraFloatB {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(-32px, -28px) scale(1.06);
+  }
+}
+
+@keyframes auroraFloatC {
+  0% {
+    transform: translate(0, 0) scale(0.96);
+  }
+  100% {
+    transform: translate(20px, -18px) scale(1.06);
+  }
+}
+
+@keyframes cloudDriftRight {
+  0% {
+    transform: translateX(0) translateY(0);
+  }
+  100% {
+    transform: translateX(26px) translateY(8px);
+  }
+}
+
+@keyframes cloudDriftLeft {
+  0% {
+    transform: translateX(0) translateY(0);
+  }
+  100% {
+    transform: translateX(-24px) translateY(10px);
+  }
+}
+
+@keyframes cloudBob {
+  0% {
+    transform: translateX(-50%) translateY(0);
+  }
+  100% {
+    transform: translateX(-50%) translateY(-10px);
+  }
+}
+
+@keyframes starTwinkle {
+  0%,
+  100% {
+    opacity: 0.32;
+    transform: scale(0.75) rotate(0deg);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.15) rotate(16deg);
+  }
+}
+
+@keyframes orbFloat {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(0) scale(0.85);
+  }
+  50% {
+    opacity: 0.88;
+    transform: translateY(-16px) scale(1.15);
+  }
+}
+
+@keyframes heartRise {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.75) rotate(-6deg);
+  }
+  20% {
+    opacity: var(--heart-opacity, 0.4);
+  }
+  75% {
+    opacity: var(--heart-opacity, 0.35);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-120px) scale(1.08) rotate(8deg);
+  }
+}
+
+@media (max-width: 600px) {
+  .dreamy-bg__cloud--top-left {
+    top: 3%;
+    left: -10%;
+  }
+
+  .dreamy-bg__cloud--top-right {
+    top: 6%;
+    right: -12%;
+  }
+}
